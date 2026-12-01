@@ -41,3 +41,20 @@ em,i{font-style:normal}.menu-icon{display:block;width:25px;height:25px}.ui-icon{
 .ifs-profile-link,.mindfulness-copy .ifs-profile-link{display:inline;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;border:0;margin:0;padding:0}.ifs-profile-link:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 
 .hero h1 .hero-site-name{display:block;font:500 20px/1.4 Outfit,sans-serif;letter-spacing:0;margin-bottom:18px;text-transform:uppercase}
+
+/* Project enquiries stay separate from clinical appointment links. */
+.project-contact{padding:52px clamp(24px,9vw,150px);border-bottom:1px solid var(--line);background:var(--paper)}
+.project-contact h2{font-size:clamp(28px,3vw,38px);letter-spacing:-.7px;line-height:1.2;margin:0 0 20px}
+.project-contact p{max-width:780px;margin:0 0 14px;font-size:18px;line-height:1.65}
+.project-contact .project-contact-note{font-size:16px;margin-bottom:0}
+.project-contact a,.site-footer a{color:var(--ink)}
+.project-contact a,.site-footer .email-contact{text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
+.site-footer{gap:40px;padding-top:36px;padding-bottom:36px;align-items:center}
+.footer-content{display:flex;flex-direction:column;align-items:flex-end;gap:20px;min-width:0}
+.site-footer .footer-contact{font-size:16px;line-height:1.6;margin:0}
+.site-footer .social-links{justify-content:flex-end;gap:12px 22px}
+.site-footer .social-links a,.site-footer .footer-legal,.site-footer .footer-legal p{font-size:14px;line-height:1.6}
+.footer-legal{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
+.footer-legal .privacy-link{text-decoration:none}
+.project-contact a:focus-visible,.site-footer a:focus-visible{outline:2px solid var(--ink);outline-offset:5px}
+@media(max-width:760px){.site-footer{align-items:flex-start;gap:26px}.footer-content{align-items:flex-start;width:100%}.site-footer .social-links{justify-content:flex-start}.project-contact{padding-top:40px;padding-bottom:40px}}

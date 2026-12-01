@@ -108,7 +108,14 @@ const appointmentServices = {
     "Consultations"
   ]
 };
+const contactCopy = {
+  pt: ['Contacto Meet Your Gut', 'Para informações sobre o Meet Your Gut, programas e colaborações:', 'Para marcações de consultas ou exames endoscópicos, contacte diretamente as clínicas indicadas acima.', 'Contacto:', 'Privacidade e cookies'],
+  en: ['Contact Meet Your Gut', 'For enquiries about Meet Your Gut, programmes and collaborations:', 'To book a medical appointment or an endoscopic examination, please contact the clinics listed above directly.', 'Contact:', 'Privacy and cookies'],
+  fr: ['Contacter Meet Your Gut', 'Pour toute information sur Meet Your Gut, les programmes et les collaborations :', 'Pour prendre un rendez-vous médical ou un examen endoscopique, veuillez contacter directement les cliniques indiquées ci-dessus.', 'Contact :', 'Confidentialité et cookies']
+};
+const contactSelectors = ['#project-contact-title', '.project-contact-description', '.project-contact-note', '.footer-contact-label', '.site-footer .privacy-link'];
 function setLanguage(language) {
+  contactSelectors.forEach((selector, index) => { document.querySelector(selector).textContent = contactCopy[language][index]; });
   document.querySelectorAll('.appointment-service').forEach((node, index) => { node.textContent = appointmentServices[language][index]; });
   document.querySelector('.hero-signature span').textContent = {pt:'Médica Gastroenterologista · Algarve e Alentejo',en:'Gastroenterologist · Algarve and Alentejo',fr:'Médecin gastro-entérologue · Algarve et Alentejo'}[language];
   const metadata = pageMetadata[language];
