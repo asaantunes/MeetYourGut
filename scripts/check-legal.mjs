@@ -31,6 +31,10 @@ for(const t of Object.values(i18n)){
  }
  assert(!/href="(?:#|)"/.test(html));
  assert(html.includes('class="legal-link"'));
+ assert.equal((html.match(/class="educational-disclaimer"/g)||[]).length,1,'Duplicate footer notice');
+ assert.equal((html.match(/class="educational-information"/g)||[]).length,1,'Duplicate full notice');
+ assert(html.includes(esc(t.educational.short)));
+ assert(html.includes(esc(t.educational.full)));
  for(const alternate of Object.values(i18n))assert(html.includes(`hreflang="${alternate.lang}" href="https://www.meetyourgut.com/${alternate.route}"`));
 }
 assert(read('privacidade.html').includes('class="legal-link"'));

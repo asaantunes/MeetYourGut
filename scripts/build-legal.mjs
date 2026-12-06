@@ -6,6 +6,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const read = file => readFileSync(path.join(root, file), 'utf8');
 const data = JSON.parse(read('legal-data.json'));
 const copy = JSON.parse(read('legal-i18n.json'));
+writeFileSync(path.join(root, 'educational-content.js'), `// Generated from legal-i18n.json by scripts/build-legal.mjs.\nconst educationalContent = ${JSON.stringify(Object.fromEntries(Object.entries(copy).map(([lang,t])=>[lang,t.educational])),null,2)};\n`);
 const escape = text => String(text).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const base = 'https://www.meetyourgut.com/';
 const homepage = read('index.html');
@@ -18,6 +19,7 @@ for (const [language, t] of Object.entries(copy)) {
   const footer = footerTemplate.replace('href="#inicio"', `href="${home}"`)
     .replace('Contacto:', t.footerContact).replace('Subscrever newsletter ↗', t.newsletter)
     .replace('Privacidade e cookies', t.privacy)
+    .replace(/(<p class="educational-disclaimer">)[\s\S]*?(<\/p>)/, `$1${escape(t.educational.short)}$2`)
     .replace(/class="legal-link" href="[^"]+">[^<]+/, `class="legal-link" href="${t.route}">${t.title}`);
   const facilities = data.facilities.map(f => {
     const licences = f.licenses ? `<ul class="licence-list">${f.licenses.map(l => `<li>${escape(l.number)}${l.date ? ` — ${escape(l.date)}` : ''}${l.issuer ? ` — ${escape(l.issuer)}` : ''}${l.endorsements ? `; ${escape(t.endorsements)} ${l.endorsements.map(escape).join(' / ')}` : ''}<span class="licence-type">${escape(t.types)}: ${escape(t.typesText[l.type])}</span></li>`).join('')}</ul>` : escape(t.notApplicable);
@@ -41,9 +43,10 @@ ${alternate}
 <main class="legal-main" id="legal-main"><p class="eyebrow">MEET YOUR GUT</p><h1>${escape(t.title)}</h1>
 <section aria-labelledby="professional-title"><h2 id="professional-title">${escape(t.professional)}</h2><dl>${field(t.professionalName,escape(data.professional.name))}${field(t.specialtyLabel,escape(t.specialty))}${field(t.registration,escape(data.professional.registration))}${field(t.issuer,escape(issuer))}</dl></section>
 <section aria-labelledby="company-title"><h2 id="company-title">${escape(t.company)}</h2><dl>${field(t.companyName,escape(data.company.name))}${field(t.nipc,escape(data.company.nipc))}${field(t.contact,`<a href="mailto:${data.email}">${data.email}</a>`)}</dl><p class="legal-billing">${escape(t.billing)}</p></section>
-<section aria-labelledby="practice-title" id="estabelecimentos"><h2 id="practice-title">${escape(t.practice)}</h2>${facilities}</section></main>
+<section aria-labelledby="practice-title" id="estabelecimentos"><h2 id="practice-title">${escape(t.practice)}</h2>${facilities}</section>
+<section class="educational-information" aria-labelledby="educational-title"><h2 id="educational-title">${escape(t.educational.title)}</h2><p>${escape(t.educational.full)}</p></section></main>
 ${footer}
-<script src="legal-navigation.js"></script><script src="icons.js"></script>
+<script src="educational-content.js"></script><script src="legal-navigation.js"></script><script src="icons.js"></script>
 </body></html>\n`;
   writeFileSync(path.join(root,t.route),html);
 }

@@ -3,6 +3,9 @@ const legalRoutes = {pt:'identificacao-legal.html',en:'legal-information.html',f
 const legalLabels = {pt:'Identificação legal',en:'Legal information',fr:'Mentions légales'};
 const facilityLegalLabels = {pt:'Consultar identificação legal dos estabelecimentos',en:'View the healthcare facilities’ legal information',fr:'Consulter les informations légales des établissements de santé'};
 function updateLegalLinks(language) {
+  document.querySelectorAll('.educational-disclaimer').forEach(node => {
+    node.textContent = educationalContent[language].short;
+  });
   document.querySelectorAll('.legal-link').forEach(link => {
     link.href = legalRoutes[language];
     link.textContent = legalLabels[language];

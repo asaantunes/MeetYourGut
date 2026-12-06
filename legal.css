@@ -21,4 +21,7 @@
 .appointment{row-gap:32px}
 .facilities-legal{grid-column:1/-1;margin:0}.facilities-legal-link{color:var(--ink);font-size:15px;text-underline-offset:4px}
 .footer-legal .legal-link{color:var(--ink);font-size:14px;text-decoration:none}
+.site-footer .educational-disclaimer{font-size:14px;line-height:1.65;color:var(--ink);max-width:70ch;margin:0;text-align:right}
+.educational-information p{max-width:790px;line-height:1.7}
+@media(max-width:760px){.site-footer .educational-disclaimer{text-align:left}}
 @media(max-width:600px){.legal-header{gap:20px}.legal-header .brand-logo img{max-width:100px}.legal-header>a:not(.brand){margin-left:0}.legal-header .legal-language-nav{width:100%}.legal-main{padding-top:40px}.legal-main dl>div{grid-template-columns:1fr;gap:3px}.legal-main dt{font-size:15px}.legal-facility{padding:26px 0}.legal-main dd{font-size:16px}}
