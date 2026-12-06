@@ -64,18 +64,18 @@ additionalTranslations.en.splice(11, 3, 'Newsletter', 'Articles on the gut–bra
 additionalTranslations.fr.splice(11, 3, 'Newsletter', 'Articles sur l’axe intestin–cerveau, le microbiome et la connaissance de soi.', 'S’abonner à la newsletter ↗');
 const pageMetadata = {
   "pt": {
-    "title": "Meet Your Gut | Rita Ornelas — Gastrenterologia e Mindfulness",
-    "description": "Rita Ornelas, médica especialista em Gastrenterologia no Algarve e Alentejo. Conheça o Meet Your Gut, os locais de consulta, exames endoscópicos e recursos.",
+    "title": "Rita Ornelas | Meet Your Gut — Gastrenterologia",
+    "description": "Rita Ornelas, médica gastrenterologista no Algarve e Alentejo e fundadora do Meet Your Gut. Saúde digestiva, mindfulness, consultas e exames endoscópicos.",
     "locale": "pt_PT"
   },
   "en": {
-    "title": "Meet Your Gut | Rita Ornelas — Gastroenterology and Mindfulness",
-    "description": "Rita Ornelas, a gastroenterologist practising in the Algarve and Alentejo. Discover Meet Your Gut, consultation locations, endoscopic examinations and resources.",
+    "title": "Rita Ornelas | Meet Your Gut — Gastroenterology",
+    "description": "Rita Ornelas, gastroenterologist in the Algarve and Alentejo and founder of Meet Your Gut. Digestive health, mindfulness, consultations and endoscopic examinations.",
     "locale": "en_GB"
   },
   "fr": {
-    "title": "Meet Your Gut | Rita Ornelas — Gastro-entérologie et pleine conscience",
-    "description": "Rita Ornelas, gastro-entérologue en Algarve et en Alentejo. Découvrez Meet Your Gut, les lieux de consultation, les examens endoscopiques et les ressources.",
+    "title": "Rita Ornelas | Meet Your Gut — Gastro-entérologie",
+    "description": "Rita Ornelas, gastro-entérologue en Algarve et en Alentejo et fondatrice de Meet Your Gut. Santé digestive, pleine conscience, consultations et examens endoscopiques.",
     "locale": "fr_FR"
   }
 };
