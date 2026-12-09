@@ -1,0 +1,24 @@
+main p:not(:where(
+  .eyebrow,
+  .hero-signature,
+  .purpose-subtitle,
+  .appointment-languages,
+  .facilities-legal,
+  .legal-sources,
+  .hero-art p,
+  .purpose-intro p:has(> strong:only-child),
+  figcaption p
+)) {
+  text-align: var(--prose-alignment, left);
+  text-align-last: left;
+}
+
+@media (width > 760px) {
+  main {
+    --prose-alignment: justify;
+  }
+}
+
+.areas .cards > article > p {
+  text-align: left;
+}
