@@ -5,17 +5,16 @@ main p:not(:where(
   .appointment-languages,
   .facilities-legal,
   .legal-sources,
+  .areas .cards > article > p,
   .hero-art p,
   .purpose-intro p:has(> strong:only-child),
   figcaption p
 )) {
-  text-align: var(--prose-alignment, left);
+  text-align: justify;
   text-align-last: left;
-}
 
-@media (width > 760px) {
-  main {
-    --prose-alignment: justify;
+  @media (max-width: 760px) {
+    hyphens: auto;
   }
 }
 
